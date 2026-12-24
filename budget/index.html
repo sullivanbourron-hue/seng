@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101418">
+<meta name="theme-color" content="#1b2f8f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Mon budget</title>
-<meta name="claude:search" content="Application de budget personnel mensuel, en français, pour téléphone. On y saisit son salaire, ses charges fixes (loyer, abonnements comme Spotify, assurances) et ses enveloppes de dépenses (essence, sorties), puis on note chaque dépense pour voir ce qui reste à vivre dans le mois et par jour. Style net, blanc et encre sombre, avec un grand chiffre sur fond jaune. Proche d'un gestionnaire de dépenses ou d'un tableau de budget.">
+<meta name="claude:search" content="Application de budget personnel mensuel, en français, pour téléphone. On y saisit son salaire, ses charges du mois (abonnements comme Spotify, assurance auto, essence, sorties), puis on note chaque dépense pour voir ce qui reste à vivre dans le mois et par jour. Style net, blanc, avec un grand chiffre sur un bandeau bleu profond. Proche d'un gestionnaire de dépenses ou d'un tableau de budget.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6570,#9aa5b1);--line:light-dark(#e3e7eb,#252c34);--card:light-dark(#f4f6f8,#171d23);--yel:#ffd84a;--yink:#101418;--red:light-dark(#c62828,#ff6b6b);--slate:light-dark(#3d4a57,#8fa0b2)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6570,#9aa5b1);--line:light-dark(#e3e7eb,#252c34);--card:light-dark(#f4f6f8,#171d23);--acc:light-dark(#2347d6,#4d6bff);--hero:light-dark(#1b2f8f,#16225e);--hink:#ffffff;--sky:#9ec5ff;--red:light-dark(#c62828,#ff6b6b);--slate:light-dark(#3d4a57,#8fa0b2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
@@ -26,24 +26,25 @@ h1{white-space:nowrap;font-size:22px;font-weight:800;margin:0;letter-spacing:-.0
 .month b{font-weight:700;min-width:8.5em;text-align:center;text-transform:capitalize}
 .ib{width:44px;height:44px;border:0;background:transparent;border-radius:12px;font-size:22px;display:grid;place-items:center}
 .ib:hover{background:var(--card)}
-.hero{background:var(--yel);color:var(--yink);border-radius:22px;padding:22px 20px 20px;margin-top:10px}
+.hero{background:var(--hero);color:var(--hink);border-radius:22px;padding:22px 20px 20px;margin-top:10px}
 .hero small{font-size:15px;font-weight:600}
 .big{font-size:clamp(44px,13vw,64px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:2px 0 4px;font-variant-numeric:tabular-nums}
-.big.neg{color:#9b1111}
+.big.neg{color:#ffb4b4}
+.hero small{opacity:.85}
 .hero p{margin:0;font-size:15px}
-.split{display:flex;height:14px;border-radius:7px;overflow:hidden;background:rgba(16,20,24,.12);margin:16px 0 10px}
+.split{display:flex;height:14px;border-radius:7px;overflow:hidden;background:rgba(255,255,255,.14);margin:16px 0 10px}
 .split i{display:block;height:100%}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
-.c1{background:#101418}.c2{background:#5b6570}.c3{background:#fff}
+.c1{background:rgba(255,255,255,.45)}.c2{background:#fff}.c3{background:var(--sky)}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 4px}
 .kpi{background:var(--card);border-radius:16px;padding:12px}
 .kpi small{color:var(--mute);font-size:13px;display:block}
 .kpi b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
 nav.tabs{display:flex;gap:6px;margin:18px 0 6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
 nav.tabs button{flex:1;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;font-weight:700}
-nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav.tabs button[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
 h2{font-size:18px;margin:22px 0 8px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline}
 h2 span{font-size:15px;color:var(--mute);font-weight:600}
 .row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:start}
@@ -54,14 +55,14 @@ h2 span{font-size:15px;color:var(--mute);font-weight:600}
 .row .a{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dot{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none;background:var(--card);color:var(--slate)}
 .bar{height:8px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--ink);border-radius:4px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
 .bar i.over{background:var(--red)}
 .over-t{color:var(--red)}
 .gh{display:flex;justify-content:space-between;margin:16px 4px 0;font-size:13px;font-weight:700;color:var(--mute)}
 .row.zero{opacity:.55}
 .empty{color:var(--mute);padding:18px 4px}
 .addline{margin-top:10px;width:100%;height:48px;border-radius:14px;border:1.5px dashed var(--line);background:transparent;font-weight:700;color:var(--slate)}
-.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));height:58px;padding:0 28px;border-radius:29px;border:0;background:var(--ink);color:var(--bg);font-weight:800;font-size:17px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:20}
+.fab{background:var(--acc)!important;color:#fff!important;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));height:58px;padding:0 28px;border-radius:29px;border:0;background:var(--ink);color:var(--bg);font-weight:800;font-size:17px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:20}
 .note{font-size:13px;color:var(--mute);margin:14px 0}
 .cats{display:grid;gap:6px;margin-top:6px}
 .cat{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
@@ -76,19 +77,19 @@ input,select{width:100%;height:50px;border-radius:12px;border:1.5px solid var(--
 input.amt{font-size:28px;font-weight:800;height:64px}
 .seg{display:flex;gap:6px}
 .seg button{flex:1;height:46px;border-radius:12px;border:1.5px solid var(--line);background:transparent;font-weight:700}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:transparent;font-weight:600}
-.chips button[aria-pressed=true]{background:var(--yel);color:var(--yink);border-color:var(--yel)}
+.chips button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
 .acts{display:flex;gap:8px;margin-top:18px}
-.btn{flex:1;height:52px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font-weight:800;font-size:16px}
+.btn{flex:1;height:52px;border-radius:14px;border:0;background:var(--acc);color:#fff;font-weight:800;font-size:16px}
 .btn.sec{background:var(--card);color:var(--ink)}
 .btn.del{background:transparent;color:var(--red);border:1.5px solid var(--line);flex:0 0 auto;padding:0 16px}
 .onb{background:var(--card);border-radius:18px;padding:16px;margin-top:14px}
 .onb p{margin:0 0 10px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top));background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;z-index:40;display:none;gap:14px;align-items:center;font-weight:600;max-width:92vw}
 .toast.on{display:flex}
-.toast button{background:none;border:0;color:var(--yel);font-weight:800;height:36px}
+.toast button{background:none;border:0;color:var(--sky);font-weight:800;height:36px}
 .sync{font-size:12px;color:var(--mute)}
 details{margin:22px 0;background:var(--card);border-radius:16px;padding:12px 16px}
 summary{font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:center}
@@ -118,20 +119,20 @@ details ol{padding-left:20px;margin:8px 0}
   <p id="perday" style="font-weight:700;margin-top:4px"></p>
   <div class="split" id="split"></div>
   <div class="legend">
-    <span><i class="c1"></i>Charges fixes</span>
-    <span><i class="c2"></i>Dépenses</span>
+    <span><i class="c2"></i>Déjà dépensé</span>
+    <span><i class="c1"></i>Encore à payer</span>
     <span><i class="c3"></i>Reste</span>
   </div>
 </section>
 
 <div class="kpis">
   <div class="kpi"><small>Revenus</small><b id="kInc">0 €</b></div>
-  <div class="kpi"><small>Fixes</small><b id="kFix">0 €</b></div>
+  <div class="kpi"><small>Charges</small><b id="kFix">0 €</b></div>
   <div class="kpi"><small>Dépensé</small><b id="kSp">0 €</b></div>
 </div>
 
 <div id="onb" class="onb" hidden>
-  <p><b>Ton budget type est prêt.</b> Loyer, Spotify, essence, restos… tout est déjà là avec des montants indicatifs. Touche une ligne pour mettre tes vrais chiffres.</p>
+  <p><b>Ton budget type est prêt.</b> Spotify, assurance, essence, restos… tout est déjà là. Touche une ligne pour mettre tes vrais chiffres.</p>
   <button class="btn" id="onbGo">Utiliser ce budget</button>
 </div>
 
@@ -143,15 +144,7 @@ details ol{padding-left:20px;margin:8px 0}
 
 <main id="view"></main>
 
-<details>
-  <summary>Installer l'appli sur ton téléphone</summary>
-  <p><b>iPhone (Safari)</b></p>
-  <ol><li>Ouvre ce lien dans Safari.</li><li>Touche le bouton Partager (carré avec une flèche).</li><li>Choisis « Sur l'écran d'accueil », puis « Ajouter ».</li></ol>
-  <p><b>Android (Chrome)</b></p>
-  <ol><li>Ouvre ce lien dans Chrome.</li><li>Touche le menu ⋮ en haut à droite.</li><li>Choisis « Ajouter à l'écran d'accueil ».</li></ol>
-  <p class="note">Tes données sont enregistrées sur ton compte Claude : tu les retrouves sur ton téléphone comme sur ton ordi. Il faut être connecté et avoir du réseau.</p>
-</details>
-<p class="note">Les montants de départ (Spotify, loyer, essence…) sont des exemples. Remplace-les par les tiens.</p>
+<p class="note">Touche une charge pour changer son montant. Une dépense notée sur une charge ne compte en plus que si elle dépasse le montant prévu.</p>
 </div>
 
 <button class="fab" id="fab">+ Dépense</button>
@@ -210,14 +203,16 @@ details ol{padding-left:20px;margin:8px 0}
 {
 const CATS=['Logement','Abonnements','Transport','Alimentation','Loisirs','Santé','Épargne','Divers'];
 const DEFAULTS=[ // [id, nom, montant, groupe, type] — les id restent stables pour les budgets déjà enregistrés
- ['i_d0','Loyer',650,'Logement','fixe'],['i_d1','Électricité / gaz',0,'Logement','fixe'],['i_d2','Box internet',0,'Logement','fixe'],['i_d3','Assurance habitation',0,'Logement','fixe'],
  ['i_d4','Spotify',11.12,'Abonnements','fixe'],['i_d5','Netflix',7.99,'Abonnements','fixe'],['i_d6','Forfait mobile',30,'Abonnements','fixe'],['i_d7','Salle de sport',35,'Abonnements','fixe'],
- ['i_d8','Assurance auto',100,'Transport','fixe'],['i_d9','Essence',250,'Transport','env'],
- ['i_d11','Restos / sorties',150,'Loisirs','env'],
- ['i_d12','Mutuelle',0,'Santé','fixe'],['i_d13','Épargne',100,'Épargne','fixe'],['i_d14','Imprévus',80,'Divers','env']
+ ['i_d8','Assurance auto',1107,'Transport','fixe'],['i_d9','Essence',250,'Transport','fixe'],
+ ['i_d11','Restos / sorties',150,'Loisirs','fixe'],
+ ['i_d13','Épargne',0,'Épargne','fixe'],['i_d14','Imprévus',80,'Divers','fixe']
 ];
-// mise à jour unique des budgets créés avec l'ancienne version
-const MIG='mig_1',PATCH={i_d1:0,i_d2:0,i_d3:0,i_d6:30,i_d7:35,i_d8:100,i_d9:250,i_d11:150,i_d12:0},DROP=['i_d10'];
+// mises à jour uniques des budgets déjà enregistrés, dans l'ordre
+const MIGS=[
+ ['mig_1',{i_d1:{amount:0},i_d2:{amount:0},i_d3:{amount:0},i_d6:{amount:30},i_d7:{amount:35},i_d8:{amount:100},i_d9:{amount:250},i_d11:{amount:150},i_d12:{amount:0}},['i_d10']],
+ ['mig_2',{i_d8:{amount:1107},i_d13:{amount:0},i_d9:{type:'fixe'},i_d11:{type:'fixe'},i_d14:{type:'fixe'}},['i_d0','i_d1','i_d2','i_d3','i_d12']]
+];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:Number.isInteger(Math.round((n||0)*100)/100)||Math.abs(n)>=1000?0:2,maximumFractionDigits:Math.abs(n)>=1000?0:2}).format(n||0);
@@ -250,18 +245,21 @@ const extra=()=>(docs.get('m_'+mkey())||{}).extra||0;
 
 function defaultItems(){return DEFAULTS.map(([id,name,amount,cat,type],i)=>({id,kind:'item',name,amount,cat,type,order:i}))}
 let migrating=false;
-async function migrate(){if(migrating||docs.has(MIG))return;migrating=true;
-  if(items().length){for(const [id,a] of Object.entries(PATCH)){const d=docs.get(id);if(d&&d.amount!==a)await put(id,{...d,amount:a})}
-    for(const id of DROP)if(docs.has(id))await del(id);}
-  await put(MIG,{kind:'mig'});migrating=false}
+async function migrate(){if(migrating)return;migrating=true;
+  for(const [key,patch,drop] of MIGS){if(docs.has(key))continue;
+    if(items().length){for(const [id,ch] of Object.entries(patch)){const d=docs.get(id);if(d&&Object.entries(ch).some(([k,v])=>d[k]!==v))await put(id,{...d,...ch})}
+      for(const id of drop)if(docs.has(id))await del(id);}
+    await put(key,{kind:'mig'});}
+  migrating=false}
 function viewItems(){const it=items();return it.length||seeded?it:defaultItems()}
 
 function totals(){
-  const it=viewItems(), t=txs();
+  const it=viewItems(), t=txs(), ids=new Set(it.map(i=>i.id));
   const income=(cfg().income||0)+extra();
-  const fixed=it.filter(i=>i.type==='fixe').reduce((s,i)=>s+i.amount,0);
+  const planned=it.reduce((s,i)=>s+i.amount,0);
   const spent=t.reduce((s,x)=>s+x.amount,0);
-  return {it,t,income,fixed,spent,rest:income-fixed-spent};
+  const cost=it.reduce((s,i)=>s+Math.max(i.amount,t.filter(x=>x.item===i.id).reduce((a,x)=>a+x.amount,0)),0)+t.filter(x=>!ids.has(x.item)).reduce((a,x)=>a+x.amount,0);
+  return {it,t,income,planned,spent,cost,rest:income-cost};
 }
 
 function render(){
@@ -269,14 +267,12 @@ function render(){
   $('mlabel').textContent=d.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
   const T=totals();
   $('rest').textContent=fmt(T.rest);$('rest').classList.toggle('neg',T.rest<0);
-  const envLeft=T.it.filter(i=>i.type==='env').reduce((s,i)=>s+Math.max(0,i.amount-T.t.filter(x=>x.item===i.id).reduce((a,x)=>a+x.amount,0)),0);
   const now=new Date(),isCur=now.getFullYear()===cur.y&&now.getMonth()===cur.m,dim=new Date(cur.y,cur.m+1,0).getDate(),left=isCur?dim-now.getDate()+1:dim;
-  const free=T.rest-envLeft;
-  $('restp').textContent=T.rest<0?`Tu dépasses de ${fmt(-T.rest)} ce mois-ci.`:`dont ${fmt(envLeft)} prévus dans tes enveloppes · ${fmt(Math.max(0,free))} vraiment libres`;
-  $('perday').textContent=T.rest<0?'':`Soit ${fmt(Math.max(0,T.rest)/left)} par jour${isCur?` pendant les ${left} jours restants`:''}`;
-  const tot=Math.max(T.income,T.fixed+T.spent,1);
-  $('split').innerHTML=`<i class="c1" style="width:${T.fixed/tot*100}%"></i><i class="c2" style="width:${T.spent/tot*100}%"></i><i class="c3" style="width:${Math.max(0,T.rest)/tot*100}%"></i>`;
-  $('kInc').textContent=fmt(T.income);$('kFix').textContent=fmt(T.fixed);$('kSp').textContent=fmt(T.spent);
+  $('restp').textContent=T.rest<0?`Tes charges dépassent tes revenus de ${fmt(-T.rest)} ce mois-ci.`:`après ${fmt(T.cost)} de charges, sur ${fmt(T.income)} de revenus`;
+  $('perday').textContent=T.rest<0?'':`Soit ${fmt(T.rest/left)} par jour${isCur?` pendant les ${left} jours restants`:''}`;
+  const tot=Math.max(T.income,T.cost,1),todo=Math.max(0,T.cost-T.spent);
+  $('split').innerHTML=`<i class="c2" style="width:${T.spent/tot*100}%"></i><i class="c1" style="width:${todo/tot*100}%"></i><i class="c3" style="width:${Math.max(0,T.rest)/tot*100}%"></i>`;
+  $('kInc').textContent=fmt(T.income);$('kFix').textContent=fmt(T.planned);$('kSp').textContent=fmt(T.spent);
   $('onb').hidden=!(ready&&!items().length&&!seeded);
   for(const n of['apercu','charges','depenses'])$('t-'+n).setAttribute('aria-selected',tab===n);
   $('view').innerHTML=tab==='apercu'?vApercu(T):tab==='charges'?vCharges(T):vDepenses(T);
@@ -289,10 +285,10 @@ function envRow(T,i){const s=spentOn(T,i.id),p=i.amount?Math.min(100,s/i.amount*
   return `<button class="row" data-add="${esc(i.id)}"><span class="dot">${ini(i.name)}</span><span class="n"><b>${esc(i.name)}</b><small class="${over?'over-t':''}">${over?'Dépassé de '+fmt(s-i.amount):'Reste '+fmt(i.amount-s)} · ${fmt(s)} / ${fmt(i.amount)}</small><div class="bar"><i class="${over?'over':''}" style="width:${p}%"></i></div></span><span class="a">+</span></button>`}
 
 function vApercu(T){
-  const env=T.it.filter(i=>i.type==='env');
-  const byCat=CATS.map(c=>({c,v:T.it.filter(i=>i.cat===c).reduce((s,i)=>s+(i.type==='fixe'?i.amount:Math.max(i.amount,spentOn(T,i.id))),0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+  const live=T.it.filter(i=>i.amount>0||spentOn(T,i.id)>0).sort((a,b)=>b.amount-a.amount);
+  const byCat=CATS.map(c=>({c,v:T.it.filter(i=>i.cat===c).reduce((s,i)=>s+Math.max(i.amount,spentOn(T,i.id)),0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
   const mx=Math.max(...byCat.map(x=>x.v),1);
-  return `<h2>Enveloppes <span>touche pour ajouter</span></h2>${env.map(i=>envRow(T,i)).join('')||'<p class="empty">Pas encore d’enveloppe.</p>'}
+  return `<h2>Suivi du mois <span>touche pour noter</span></h2>${live.map(i=>envRow(T,i)).join('')||'<p class="empty">Pas encore de charge.</p>'}
   <h2>Où part ton argent</h2><div class="cats">${byCat.map(x=>`<div class="cat"><span>${esc(x.c)}</span><div class="bar"><i style="width:${x.v/mx*100}%"></i></div><b>${fmt(x.v)}</b></div>`).join('')}</div>
   <h2>Revenus <span><button class="ib" style="display:inline-grid;width:auto;padding:0 10px;font-size:15px;font-weight:700" id="editInc">Modifier</button></span></h2>
   <button class="row" id="editInc2"><span class="dot">€</span><span class="n"><b>Salaire net</b><small>${extra()?'+ '+fmt(extra())+' en plus ce mois-ci':'chaque mois'}</small></span><span class="a">${fmt(cfg().income)}</span></button>`;
@@ -303,10 +299,9 @@ function vCharges(T){
   const row=i=>`<button class="row${i.amount?'':' zero'}" data-edit="${esc(i.id)}"><span class="dot">${ini(i.name)}</span><span class="n"><b>${esc(i.name)}</b>${i.amount?'':'<small>pas concerné · touche pour modifier</small>'}</span><span class="a">${fmt(i.amount)}</span></button>`;
   const grp=list=>CATS.map(c=>{const l=list.filter(i=>i.cat===c);if(!l.length)return '';l.sort((a,b)=>(!a.amount)-(!b.amount));
     return `<p class="gh"><span>${esc(c)}</span><span>${fmt(l.reduce((s,i)=>s+i.amount,0))}</span></p>`+l.map(row).join('')}).join('');
-  return `<h2>Charges fixes <span>${fmt(fixe.reduce((s,i)=>s+i.amount,0))} / mois</span></h2>${grp(fixe)||'<p class="empty">Aucune charge fixe.</p>'}
-  <button class="addline" data-new="fixe">+ Ajouter une charge fixe</button>
-  <h2>Enveloppes <span>${fmt(env.reduce((s,i)=>s+i.amount,0))} / mois</span></h2>${grp(env)||'<p class="empty">Aucune enveloppe.</p>'}
-  <button class="addline" data-new="env">+ Ajouter une enveloppe</button>
+  return `<h2>Charges <span>${fmt(fixe.reduce((s,i)=>s+i.amount,0))} / mois</span></h2>${grp(fixe)||'<p class="empty">Aucune charge fixe.</p>'}
+  <button class="addline" data-new="fixe">+ Ajouter une charge</button>
+${env.length?`<h2>Enveloppes <span>${fmt(env.reduce((s,i)=>s+i.amount,0))} / mois</span></h2>${grp(env)}<button class="addline" data-new="env">+ Ajouter une enveloppe</button>`:''}
   <p class="note">Une charge fixe est comptée chaque mois (loyer, Spotify…). Une enveloppe est un budget que tu remplis au fil de tes dépenses (essence, sorties…).</p>`;
 }
 
@@ -327,9 +322,9 @@ function openSheet(which,title){for(const f of['fTx','fIt','fInc'])$(f).hidden=f
   setTimeout(()=>{const f=$(which).querySelector('input');f&&f.focus()},60)}
 function closeSheet(){$('sheetBg').classList.remove('open');edit=null}
 
-function chips(sel){const it=viewItems();const env=it.filter(i=>i.type==='env'),fix=it.filter(i=>i.type==='fixe');
+function chips(sel){const it=viewItems();const env=it.filter(i=>i.type==='env'),fix=it.filter(i=>i.type==='fixe'&&(i.amount>0||i.id===sel));
   $('txChips').innerHTML=[...env,...fix].map(i=>`<button type="button" data-c="${esc(i.id)}" aria-pressed="${i.id===sel}">${esc(i.name)}</button>`).join('')}
-function openTx(itemId,tx){edit=tx?tx.id:null;txItem=tx?tx.item:itemId||(viewItems().find(i=>i.type==='env')||{}).id;chips(txItem);
+function openTx(itemId,tx){edit=tx?tx.id:null;txItem=tx?tx.item:itemId||(viewItems().find(i=>i.type==='env')||viewItems().find(i=>i.name==='Essence')||viewItems().find(i=>i.amount>0)||{}).id;chips(txItem);
   $('txAmt').value=tx?String(tx.amount).replace('.',','):'';$('txNote').value=tx?tx.note||'':'';
   $('txDate').value=tx?tx.date:(mkey()===today().slice(0,7)?today():mkey()+'-01');$('txDel').hidden=!tx;
   openSheet('fTx',tx?'Modifier la dépense':'Nouvelle dépense')}
