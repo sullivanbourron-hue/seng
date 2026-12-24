@@ -40,6 +40,8 @@ h1{white-space:nowrap;font-size:22px;font-weight:800;margin:0;letter-spacing:-.0
 .c1{background:rgba(255,255,255,.45)}.c2{background:#fff}.c3{background:var(--sky)}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 4px}
 .kpi{background:var(--card);border-radius:16px;padding:12px}
+.kbtn{border:0;text-align:start;font:inherit;color:inherit}.kbtn small{color:var(--acc)!important;font-weight:700}
+.hbtn{margin-top:12px;height:44px;padding:0 16px;border-radius:12px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-weight:700}
 .kpi small{color:var(--mute);font-size:13px;display:block}
 .kpi b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
 nav.tabs{display:flex;gap:6px;margin:18px 0 6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
@@ -117,6 +119,7 @@ details ol{padding-left:20px;margin:8px 0}
   <div class="big" id="rest">0 €</div>
   <p id="restp">sur un revenu de 0 €</p>
   <p id="perday" style="font-weight:700;margin-top:4px"></p>
+  <button class="hbtn" id="heroInc">Modifier mes revenus</button>
   <div class="split" id="split"></div>
   <div class="legend">
     <span><i class="c2"></i>Déjà dépensé</span>
@@ -126,7 +129,7 @@ details ol{padding-left:20px;margin:8px 0}
 </section>
 
 <div class="kpis">
-  <div class="kpi"><small>Revenus</small><b id="kInc">0 €</b></div>
+  <button class="kpi kbtn" id="kIncB"><small>Revenus ›</small><b id="kInc">0 €</b></button>
   <div class="kpi"><small>Charges</small><b id="kFix">0 €</b></div>
   <div class="kpi"><small>Dépensé</small><b id="kSp">0 €</b></div>
 </div>
@@ -241,7 +244,7 @@ const setSync=t=>{$('sync').textContent=t};
 
 const items=()=>[...docs].filter(([k,v])=>v.kind==='item').map(([id,v])=>({id,...v})).sort((a,b)=>CATS.indexOf(a.cat)-CATS.indexOf(b.cat)||(a.order||0)-(b.order||0));
 const txs=()=>[...docs].filter(([k,v])=>v.kind==='tx'&&v.date&&v.date.startsWith(mkey())).map(([id,v])=>({id,...v})).sort((a,b)=>b.date.localeCompare(a.date)||(b.ts||0)-(a.ts||0));
-const cfg=()=>docs.get('cfg')||{income:1800};
+const cfg=()=>docs.get('cfg')||{income:0};
 const extra=()=>(docs.get('m_'+mkey())||{}).extra||0;
 
 function defaultItems(){return DEFAULTS.map(([id,name,amount,cat,type],i)=>({id,kind:'item',name,amount,cat,type,order:i}))}
@@ -269,7 +272,7 @@ function render(){
   const T=totals();
   $('rest').textContent=fmt(T.rest);$('rest').classList.toggle('neg',T.rest<0);
   const now=new Date(),isCur=now.getFullYear()===cur.y&&now.getMonth()===cur.m,dim=new Date(cur.y,cur.m+1,0).getDate(),left=isCur?dim-now.getDate()+1:dim;
-  $('restp').textContent=T.rest<0?`Tes charges dépassent tes revenus de ${fmt(-T.rest)} ce mois-ci.`:`après ${fmt(T.cost)} de charges, sur ${fmt(T.income)} de revenus`;
+  $('restp').textContent=!T.income?`Pas encore de revenu : tes charges font ${fmt(T.cost)} ce mois-ci.`:T.rest<0?`Tes charges dépassent tes revenus de ${fmt(-T.rest)} ce mois-ci.`:`après ${fmt(T.cost)} de charges, sur ${fmt(T.income)} de revenus`;
   $('perday').textContent=T.rest<0?'':`Soit ${fmt(T.rest/left)} par jour${isCur?` pendant les ${left} jours restants`:''}`;
   const tot=Math.max(T.income,T.cost,1),todo=Math.max(0,T.cost-T.spent);
   $('split').innerHTML=`<i class="c2" style="width:${T.spent/tot*100}%"></i><i class="c1" style="width:${todo/tot*100}%"></i><i class="c3" style="width:${Math.max(0,T.rest)/tot*100}%"></i>`;
@@ -346,6 +349,7 @@ $('prev').addEventListener('click',()=>{cur.m--;if(cur.m<0){cur.m=11;cur.y--}ren
 $('next').addEventListener('click',()=>{cur.m++;if(cur.m>11){cur.m=0;cur.y++}render()});
 for(const n of['apercu','charges','depenses'])$('t-'+n).addEventListener('click',()=>{tab=n;render()});
 $('fab').addEventListener('click',()=>openTx());
+$('kIncB').addEventListener('click',()=>openInc());$('heroInc').addEventListener('click',()=>openInc());
 $('shClose').addEventListener('click',closeSheet);
 $('sheetBg').addEventListener('click',e=>{if(e.target===$('sheetBg'))closeSheet()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
