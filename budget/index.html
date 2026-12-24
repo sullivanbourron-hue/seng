@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#e8ece5">
+<meta name="theme-color" content="#f4f4f2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Mon budget</title>
-<meta name="claude:search" content="Application de budget personnel mensuel, en français, pour téléphone. On y saisit son salaire, ses charges du mois (abonnements comme Spotify, assurance auto, essence, sorties), puis on note chaque dépense pour voir ce qui reste à vivre dans le mois et par jour. Style net, blanc, dans des tons sauge apaisants, avec un grand chiffre et les logos des abonnements. Proche d'un gestionnaire de dépenses ou d'un tableau de budget.">
+<meta name="claude:search" content="Application de budget personnel mensuel, en français, pour téléphone. On y saisit son salaire, ses charges du mois (abonnements comme Spotify, assurance auto, essence, sorties), puis on note chaque dépense pour voir ce qui reste à vivre dans le mois et par jour. Style net, blanc, dans des tons gris doux et blancs, très sobres, avec un grand chiffre et les logos des abonnements. Proche d'un gestionnaire de dépenses ou d'un tableau de budget.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e8ece5,#131814);--surf:light-dark(#f5f6f2,#1a201b);--ink:light-dark(#1f2a23,#e2e8e0);--mute:light-dark(#67746b,#8e9a91);--line:light-dark(#d3dace,#29322b);--card:light-dark(#e8ece5,#222a24);--acc:light-dark(#4b6b56,#93b79e);--accs:light-dark(rgba(75,107,86,.32),rgba(147,183,158,.35));--clay:light-dark(#b3613f,#e39a78);--red:var(--clay)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#161616);--surf:light-dark(#ffffff,#202020);--ink:light-dark(#262626,#ececea);--mute:light-dark(#8a8a86,#8c8c88);--line:light-dark(#e7e7e3,#2e2e2e);--card:light-dark(#f2f2ef,#2a2a2a);--acc:light-dark(#262626,#ececea);--accs:light-dark(rgba(38,38,38,.18),rgba(236,236,234,.22));--clay:light-dark(#d4694a,#f08f6f);--red:var(--clay)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(104px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
@@ -51,7 +51,7 @@ h2 span{font-size:14px;color:var(--mute);font-weight:400}
 .list{background:var(--surf);border-radius:6px;overflow:hidden}
 .row{display:flex;align-items:center;gap:14px;padding:13px 16px;border:0;border-bottom:1px solid var(--line);width:100%;background:none;text-align:start}
 .list>.row:last-child,.list>.r2:last-child{border-bottom:0}
-.row:hover{background:light-dark(#eef1eb,#1f261f)}
+.row:hover{background:light-dark(#fafaf8,#252525)}
 .row .n{flex:1}
 .row .n b{display:block;font-weight:500;font-size:16px}
 .row .n small{color:var(--mute);font-size:13px}
@@ -87,7 +87,7 @@ h2 span{font-size:14px;color:var(--mute);font-weight:400}
 .hbar{height:72px;width:100%;max-width:26px;display:flex;align-items:flex-end;background:var(--card);border-radius:3px;overflow:hidden}
 .hbar i{display:block;width:100%;background:var(--accs)}
 .hcol.now .hbar i{background:var(--acc)}.hcol.now b,.hcol.now span{color:var(--ink);font-weight:600}
-.sheet-bg{position:fixed;inset:0;background:rgba(20,26,22,.45);z-index:30;display:none;align-items:flex-end;justify-content:center}
+.sheet-bg{position:fixed;inset:0;background:rgba(20,20,20,.4);z-index:30;display:none;align-items:flex-end;justify-content:center}
 .sheet-bg.open{display:flex}
 .sheet{background:var(--surf);width:100%;max-width:600px;border-radius:8px 8px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
 .sheet h3{margin:0 0 6px;font-size:18px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
