@@ -204,14 +204,15 @@ details ol{padding-left:20px;margin:8px 0}
 const CATS=['Logement','Abonnements','Transport','Alimentation','Loisirs','Santé','Épargne','Divers'];
 const DEFAULTS=[ // [id, nom, montant, groupe, type] — les id restent stables pour les budgets déjà enregistrés
  ['i_d4','Spotify',11.12,'Abonnements','fixe'],['i_d5','Netflix',7.99,'Abonnements','fixe'],['i_d6','Forfait mobile',30,'Abonnements','fixe'],['i_d7','Salle de sport',35,'Abonnements','fixe'],
- ['i_d8','Assurance auto',1107,'Transport','fixe'],['i_d9','Essence',250,'Transport','fixe'],
+ ['i_d8','Assurance auto',107,'Transport','fixe'],['i_d9','Essence',250,'Transport','fixe'],
  ['i_d11','Restos / sorties',150,'Loisirs','fixe'],
  ['i_d13','Épargne',0,'Épargne','fixe'],['i_d14','Imprévus',80,'Divers','fixe']
 ];
 // mises à jour uniques des budgets déjà enregistrés, dans l'ordre
 const MIGS=[
  ['mig_1',{i_d1:{amount:0},i_d2:{amount:0},i_d3:{amount:0},i_d6:{amount:30},i_d7:{amount:35},i_d8:{amount:100},i_d9:{amount:250},i_d11:{amount:150},i_d12:{amount:0}},['i_d10']],
- ['mig_2',{i_d8:{amount:1107},i_d13:{amount:0},i_d9:{type:'fixe'},i_d11:{type:'fixe'},i_d14:{type:'fixe'}},['i_d0','i_d1','i_d2','i_d3','i_d12']]
+ ['mig_2',{i_d8:{amount:1107},i_d13:{amount:0},i_d9:{type:'fixe'},i_d11:{type:'fixe'},i_d14:{type:'fixe'}},['i_d0','i_d1','i_d2','i_d3','i_d12']],
+ ['mig_3',{i_d8:{amount:107}},[]]
 ];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
