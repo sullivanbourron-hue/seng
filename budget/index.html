@@ -59,6 +59,13 @@ h2 span{font-size:14px;color:var(--mute);font-weight:600}
 .row .n b{display:block;font-weight:700;font-size:15px}
 .row .n small{color:var(--mute);font-size:13px}
 .row .a{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.r2{padding:0 14px 0 0;gap:6px}.rmain{flex:1;display:flex;align-items:center;gap:12px;padding:12px 0 12px 14px;border:0;background:none;text-align:start}
+.r2:hover{background:none}.rmain:hover{opacity:.85}
+.pay{height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--acc);background:transparent;color:var(--acc);font-weight:800;font-size:14px;flex:none}
+.pay:hover{background:var(--acc);color:#fff}
+.ok{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:light-dark(#e7f6ec,#143022);color:light-dark(#137333,#5fd38a);font-weight:800;flex:none}
+.ok-t{color:light-dark(#137333,#5fd38a)!important}.bar i.done{background:light-dark(#1f9d55,#4cc27a)}
+.row .plus,.r2 .plus{border:0;width:34px!important;height:34px!important;font-size:18px}
 .row .plus{width:28px;height:28px;border-radius:7px;background:var(--card);display:grid;place-items:center;color:var(--slate);font-weight:700;flex:none}
 .dot{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none;background:var(--card);color:var(--slate);overflow:hidden}
 .dot svg{width:22px;height:22px}
@@ -94,6 +101,13 @@ input.amt{font-size:30px;font-weight:800;height:64px;letter-spacing:-.02em}
 .chips button .dot{width:30px;height:30px;border-radius:7px}
 .chips button .dot svg{width:17px;height:17px}.chips button .dot.brand svg{width:100%;height:100%}
 .chips button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.hist{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:14px 10px 10px}
+.hcol{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
+.hcol b{font-size:11px;font-weight:700;color:var(--mute);white-space:nowrap}
+.hbar{height:80px;width:100%;max-width:34px;display:flex;align-items:flex-end;background:var(--card);border-radius:6px;overflow:hidden}
+.hbar i{display:block;width:100%;background:light-dark(#c7d2fe,#33407a);border-radius:6px 6px 0 0}
+.hcol.now .hbar i{background:var(--acc)}.hcol.now b,.hcol.now span{color:var(--ink);font-weight:800}
+.quick{display:flex;gap:6px;margin-top:8px}.quick button{flex:1;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14px}
 .acts{display:flex;gap:8px;margin-top:20px}
 .btn{flex:1;height:52px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:800;font-size:16px}
 .btn.del{background:transparent;color:var(--red);border:1px solid var(--line);flex:0 0 auto;padding:0 16px}
@@ -166,6 +180,7 @@ input.amt{font-size:30px;font-weight:800;height:64px;letter-spacing:-.02em}
     <form id="fTx" hidden>
       <label for="txAmt">Montant (€)</label>
       <input class="amt" id="txAmt" inputmode="decimal" placeholder="0,00" autocomplete="off" required>
+      <div class="quick" id="quick"><button type="button">10</button><button type="button">20</button><button type="button">50</button><button type="button">100</button><button type="button" id="qRest">Reste</button></div>
       <label>Catégorie</label>
       <div class="chips" id="txChips"></div>
       <label for="txNote">Note (facultatif)</label>
@@ -322,7 +337,10 @@ function logo(name){name=name||'';for(const [re,svg] of BRANDS)if(re.test(name))
   return `<span class="dot" aria-hidden="true">${ini(name)}</span>`}
 
 function envRow(T,i){const s=spentOn(T,i.id),p=i.amount?Math.min(100,s/i.amount*100):0,over=s>i.amount;
-  return `<button class="row" data-add="${esc(i.id)}">${logo(i.name)}<span class="n"><b>${esc(i.name)}</b><small class="${over?'over-t':''}">${over?'Dépassé de '+fmt(s-i.amount):'Reste '+fmt(i.amount-s)} · ${fmt(s)} / ${fmt(i.amount)}</small><div class="bar"><i class="${over?'over':''}" style="width:${p}%"></i></div></span><span class="plus">+</span></button>`}
+  const bill=i.cat==='Abonnements'||/assurance|loyer|mutuelle|forfait/i.test(i.name),paid=s>=i.amount&&i.amount>0;
+  const sub=bill?(paid?'Payé ce mois-ci':'À payer · '+fmt(i.amount-s)):(over?'Dépassé de '+fmt(s-i.amount):'Reste '+fmt(i.amount-s))+' · '+fmt(s)+' / '+fmt(i.amount);
+  const act=bill?(paid?`<span class="ok" aria-label="Payé">✓</span>`:`<button class="pay" data-pay="${esc(i.id)}">Payer</button>`):`<button class="plus" data-add="${esc(i.id)}" aria-label="Ajouter une dépense ${esc(i.name)}">+</button>`;
+  return `<div class="row r2"><button class="rmain" data-add="${esc(i.id)}">${logo(i.name)}<span class="n"><b>${esc(i.name)}</b><small class="${over&&!bill?'over-t':paid?'ok-t':''}">${sub}</small><div class="bar"><i class="${over&&!bill?'over':paid?'done':''}" style="width:${p}%"></i></div></span></button>${act}</div>`}
 
 function vApercu(T){
   const live=T.it.filter(i=>i.amount>0||spentOn(T,i.id)>0).sort((a,b)=>b.amount-a.amount);
@@ -345,13 +363,21 @@ ${env.length?`<h2>Enveloppes <span>${fmt(env.reduce((s,i)=>s+i.amount,0))} / moi
   `;
 }
 
+function history(){const out=[];for(let k=5;k>=0;k--){const d=new Date(cur.y,cur.m-k,1),key=d.getFullYear()+'-'+pad(d.getMonth()+1);
+    out.push({l:d.toLocaleDateString('fr-FR',{month:'short'}).replace('.',''),v:[...docs.values()].filter(x=>x.kind==='tx'&&x.date&&x.date.startsWith(key)).reduce((a,x)=>a+x.amount,0),now:k===0})}
+  const mx=Math.max(...out.map(x=>x.v),1);
+  return `<h2>6 derniers mois <span>dépensé</span></h2><div class="list hist">${out.map(x=>`<div class="hcol${x.now?' now':''}"><b>${x.v?fmt(x.v):'–'}</b><div class="hbar"><i style="height:${Math.max(x.v?4:0,x.v/mx*100)}%"></i></div><span>${esc(x.l)}</span></div>`).join('')}</div>`}
 function vDepenses(T){
-  if(!T.t.length)return `<p class="empty" style="padding:18px 2px">Aucune dépense notée ce mois-ci. Touche « + Dépense » en bas pour commencer.</p>`;
+  if(!T.t.length)return history()+`<p class="empty" style="padding:18px 2px">Aucune dépense notée ce mois-ci. Touche « + Dépense » en bas pour commencer.</p>`;
   const it=new Map(T.it.map(i=>[i.id,i]));let last='';
-  return `<h2>Ce mois-ci <span>${fmt(T.spent)}</span></h2>`+T.t.map(x=>{const i=it.get(x.item);const d=new Date(x.date+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});const h=d!==last?`${last?'</div>':''}<p class="note" style="margin:16px 2px 6px;text-transform:capitalize;font-weight:700">${esc(d)}</p><div class="list">`:'';last=d;
+  return history()+`<h2>Ce mois-ci <span>${fmt(T.spent)}</span></h2>`+T.t.map(x=>{const i=it.get(x.item);const d=new Date(x.date+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});const h=d!==last?`${last?'</div>':''}<p class="note" style="margin:16px 2px 6px;text-transform:capitalize;font-weight:700">${esc(d)}</p><div class="list">`:'';last=d;
     return h+`<button class="row" data-tx="${esc(x.id)}">${logo(i?i.name:'')}<span class="n"><b>${esc(x.note||(i?i.name:'Dépense'))}</b><small>${esc(i?i.name:'Catégorie supprimée')}</small></span><span class="a">− ${fmt(x.amount)}</span></button>`}).join('')+'</div>';
 }
 
+async function payNow(id){await ensureSeed();const i=viewItems().find(x=>x.id===id);if(!i)return;
+  const T=totals(),left=Math.round((i.amount-spentOn(T,id))*100)/100;if(left<=0)return;
+  const d=mkey()===today().slice(0,7)?today():mkey()+'-01',tid='t_'+uid();
+  await put(tid,{kind:'tx',amount:left,item:id,note:'',date:d,ts:Date.now()});toast(`${i.name} payé · − ${fmt(left)}`,()=>del(tid))}
 // ---- seed only on user action ----
 async function seed(){if(seeded||items().length)return;seeded=true;for(const i of defaultItems()){const {id,...v}=i;await put(id,v)}}
 async function ensureSeed(){if(!items().length)await seed()}
@@ -393,9 +419,13 @@ $('onbGo').addEventListener('click',async()=>{await seed();toast('Budget créé.
 $('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='editInc'||b.id==='editInc2')return openInc();
   if(b.dataset.add)return openTx(b.dataset.add);
+  if(b.dataset.pay)return payNow(b.dataset.pay);
   if(b.dataset.edit)return openIt(viewItems().find(i=>i.id===b.dataset.edit));
   if(b.dataset.new)return openIt(null,b.dataset.new);
   if(b.dataset.tx){const id=b.dataset.tx;return openTx(null,{id,...docs.get(id)})}});
+$('quick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let v;
+  if(b.id==='qRest'){const i=viewItems().find(x=>x.id===txItem);if(!i)return;v=Math.max(0,Math.round((i.amount-spentOn(totals(),i.id))*100)/100)}else v=+b.textContent;
+  $('txAmt').value=String(v).replace('.',',');$('txAmt').setCustomValidity('');$('txAmt').dispatchEvent(new Event('input',{bubbles:true}))});
 $('txChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;txItem=b.dataset.c;chips(txItem)});
 $('itType').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setType(b.dataset.v)});
 
